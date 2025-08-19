@@ -4,14 +4,28 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:ngrok": "./start-ngrok.sh",
+    "dev:multiplayer": "node server.js",
+    "setup:multiplayer": "./setup-multiplayer.sh",
+    "share": "./share-url.sh",
+    "quick": "./quick-start.sh",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "start:prod": "next start -p 3000",
+    "start:custom": "next start -p $PORT",
+    "start:multiplayer": "NODE_ENV=production node server.js",
+    "lint": "next lint",
+    "deploy": "npm run build && npm run start:prod",
+    "vercel-build": "next build",
+    "vercel-dev": "next dev",
+    "deploy:vercel": "./deploy-vercel.sh"
   },
   "dependencies": {
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.4.7"
+    "next": "15.4.7",
+    "socket.io": "^4.7.4",
+    "socket.io-client": "^4.7.4"
   },
   "devDependencies": {
     "typescript": "^5",
@@ -23,5 +37,9 @@
     "eslint": "^9",
     "eslint-config-next": "15.4.7",
     "@eslint/eslintrc": "^3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
   }
 }
